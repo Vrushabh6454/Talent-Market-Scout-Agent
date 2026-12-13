@@ -1,0 +1,194 @@
+{
+  "summary": "The Data Analyst market in Bangalore shows active posting activity, with 59 relevant listings identified over the past 30 days and significant hiring recency across tech and analytics firms. Core skill requirements span Data Science, Business Intelligence, Data Analytics, AI, and Reporting tools. Disclosed compensation remains exceedingly rare in public listings, necessitating localized benchmarking.",
+  "demand": {
+    "relevant_count": 59,
+    "posted_last_7_days": 19,
+    "posted_last_30_days": 59,
+    "share_last_7_days": 0.322,
+    "share_last_30_days": 1.0,
+    "top_employers": [
+      {
+        "name": "Eurofins GSC IT DC",
+        "count": 3
+      },
+      {
+        "name": "MiQ",
+        "count": 3
+      },
+      {
+        "name": "Smiths Detection",
+        "count": 2
+      },
+      {
+        "name": "India’s first online school",
+        "count": 2
+      },
+      {
+        "name": "Target",
+        "count": 2
+      }
+    ]
+  },
+  "compensation": {
+    "disclosed_count": 4,
+    "disclosure_rate": 0.0678,
+    "currency": "INR",
+    "period": "annual",
+    "median": null,
+    "p25": null,
+    "p75": null,
+    "note": "Insufficient disclosed non-predicted salaries (4 < 5) to compute a reliable band."
+  },
+  "skills": [
+    {
+      "skill": "Data Science",
+      "count": 7,
+      "share_of_relevant": 0.1186
+    },
+    {
+      "skill": "Business Intelligence",
+      "count": 6,
+      "share_of_relevant": 0.1017
+    },
+    {
+      "skill": "Data Analytics",
+      "count": 6,
+      "share_of_relevant": 0.1017
+    },
+    {
+      "skill": "AI",
+      "count": 5,
+      "share_of_relevant": 0.0847
+    },
+    {
+      "skill": "Reporting",
+      "count": 5,
+      "share_of_relevant": 0.0847
+    },
+    {
+      "skill": "Power BI",
+      "count": 4,
+      "share_of_relevant": 0.0678
+    },
+    {
+      "skill": "SQL",
+      "count": 4,
+      "share_of_relevant": 0.0678
+    },
+    {
+      "skill": "Data Engineering",
+      "count": 3,
+      "share_of_relevant": 0.0508
+    },
+    {
+      "skill": "Data Modeling",
+      "count": 3,
+      "share_of_relevant": 0.0508
+    },
+    {
+      "skill": "Data Validation",
+      "count": 3,
+      "share_of_relevant": 0.0508
+    },
+    {
+      "skill": "Analytics",
+      "count": 2,
+      "share_of_relevant": 0.0339
+    },
+    {
+      "skill": "analytics",
+      "count": 2,
+      "share_of_relevant": 0.0339
+    },
+    {
+      "skill": "Application Development",
+      "count": 2,
+      "share_of_relevant": 0.0339
+    },
+    {
+      "skill": "Automation",
+      "count": 2,
+      "share_of_relevant": 0.0339
+    },
+    {
+      "skill": "Clinical Data Analysis",
+      "count": 2,
+      "share_of_relevant": 0.0339
+    }
+  ],
+  "skill_coverage_note": "45 of 59 relevant postings mentioned at least one skill (Adzuna provides description snippets only).",
+  "insights": [
+    {
+      "finding": "There were 59 relevant Data Analyst roles identified out of 145 total fetched postings in Bangalore.",
+      "confidence": "High",
+      "postings_count": 59,
+      "fact_id": "demand_volume"
+    },
+    {
+      "finding": "Hiring velocity is steady, with 19 of 59 relevant postings (32.2%) published within the last 7 days and all 59 appearing in the last 30 days.",
+      "confidence": "High",
+      "postings_count": 59,
+      "fact_id": "demand_recency"
+    },
+    {
+      "finding": "Key hiring organizations include Eurofins GSC IT DC and MiQ with 3 postings each, followed by Smiths Detection with 2.",
+      "confidence": "High",
+      "postings_count": 59,
+      "fact_id": "demand_employers"
+    },
+    {
+      "finding": "Only 4 out of 59 relevant postings (6.8%) provided non-predicted compensation data, which is insufficient to form an empirical salary band.",
+      "confidence": "Low",
+      "postings_count": 4,
+      "fact_id": "compensation_band"
+    },
+    {
+      "finding": "Data Science is the most frequently requested capability, appearing in 7 of the 59 relevant postings (11.9%).",
+      "confidence": "Low",
+      "postings_count": 7,
+      "fact_id": "skill_1"
+    },
+    {
+      "finding": "Business Intelligence capabilities are requested in 6 of the 59 relevant postings (10.2%).",
+      "confidence": "Low",
+      "postings_count": 6,
+      "fact_id": "skill_2"
+    },
+    {
+      "finding": "Power BI is cited explicitly in 4 of the 59 relevant postings (6.8%).",
+      "confidence": "Low",
+      "postings_count": 4,
+      "fact_id": "skill_6"
+    },
+    {
+      "finding": "SQL remains a core requirement, referenced in 4 of the 59 relevant postings (6.8%).",
+      "confidence": "Low",
+      "postings_count": 4,
+      "fact_id": "skill_7"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "Insufficient disclosed data",
+    "top_skills": [
+      "Data Science",
+      "Business Intelligence",
+      "Data Analytics",
+      "AI",
+      "Reporting",
+      "Power BI",
+      "SQL"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "Demand is actively refreshed with nearly a third of all postings published in the last week by multiple employers. However, note that Adzuna provides posting demand & description snippets only (no candidate supply data) when assessing the broader hiring outlook.",
+  "run_notes": {
+    "questions_asked": [],
+    "postings_fetched": 145,
+    "postings_relevant": 59,
+    "postings_with_any_skill": 45,
+    "broadening_steps": [],
+    "assumptions": []
+  },
+  "source": "Source: The Adzuna API (https://www.adzuna.com)"
+}

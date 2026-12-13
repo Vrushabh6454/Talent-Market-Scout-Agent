@@ -1,0 +1,208 @@
+{
+  "summary": "Found 201 relevant postings for Software Engineer in Austin, TX out of 226 fetched Adzuna listings. Pay disclosure is 21.9% (44 postings).",
+  "demand": {
+    "relevant_count": 201,
+    "posted_last_7_days": 86,
+    "posted_last_30_days": 198,
+    "share_last_7_days": 0.4279,
+    "share_last_30_days": 0.9851,
+    "top_employers": [
+      {
+        "name": "Charles Schwab",
+        "count": 12
+      },
+      {
+        "name": "Elastic",
+        "count": 12
+      },
+      {
+        "name": "Oracle Corporation",
+        "count": 9
+      },
+      {
+        "name": "Oracle",
+        "count": 9
+      },
+      {
+        "name": "Visa",
+        "count": 6
+      }
+    ]
+  },
+  "compensation": {
+    "disclosed_count": 44,
+    "disclosure_rate": 0.2189,
+    "currency": "USD",
+    "period": "annual",
+    "median": 168250.0,
+    "p25": 128281.5,
+    "p75": 176625.0,
+    "note": "Excluded 157 predicted salary estimate(s). Converted 1 monthly rate(s) to annual (x12 months)."
+  },
+  "skills": [
+    {
+      "skill": "AI",
+      "count": 6,
+      "share_of_relevant": 0.0299
+    },
+    {
+      "skill": "Java",
+      "count": 5,
+      "share_of_relevant": 0.0249
+    },
+    {
+      "skill": "Linux",
+      "count": 5,
+      "share_of_relevant": 0.0249
+    },
+    {
+      "skill": "Python",
+      "count": 5,
+      "share_of_relevant": 0.0249
+    },
+    {
+      "skill": "APIs",
+      "count": 4,
+      "share_of_relevant": 0.0199
+    },
+    {
+      "skill": "C++",
+      "count": 4,
+      "share_of_relevant": 0.0199
+    },
+    {
+      "skill": "C/C++",
+      "count": 3,
+      "share_of_relevant": 0.0149
+    },
+    {
+      "skill": "4G LTE",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "5G NR",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "dbt",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "Elasticsearch",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "GCP",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "Lucene",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 2,
+      "share_of_relevant": 0.01
+    },
+    {
+      "skill": "React",
+      "count": 2,
+      "share_of_relevant": 0.01
+    }
+  ],
+  "skill_coverage_note": "49 of 201 relevant postings mentioned at least one skill (Adzuna provides description snippets only).",
+  "insights": [
+    {
+      "finding": "Identified 201 relevant postings out of 226 unique fetched postings.",
+      "confidence": "High",
+      "postings_count": 201,
+      "fact_id": "demand_volume"
+    },
+    {
+      "finding": "86 of 201 relevant postings (42.8%) were posted in the last 7 days; 198 (98.5%) in the last 30 days.",
+      "confidence": "High",
+      "postings_count": 201,
+      "fact_id": "demand_recency"
+    },
+    {
+      "finding": "Top active employers include Charles Schwab (12), Elastic (12), Oracle Corporation (9).",
+      "confidence": "High",
+      "postings_count": 201,
+      "fact_id": "demand_employers"
+    },
+    {
+      "finding": "Based on 44 postings disclosing real salaries (21.9% disclosure), median annual pay is USD 168,250 (middle 50%: 128,282–176,625).",
+      "confidence": "High",
+      "postings_count": 44,
+      "fact_id": "compensation_band"
+    },
+    {
+      "finding": "AI is requested in 6 of 201 relevant postings (3.0%).",
+      "confidence": "Low",
+      "postings_count": 6,
+      "fact_id": "skill_1"
+    },
+    {
+      "finding": "Java is requested in 5 of 201 relevant postings (2.5%).",
+      "confidence": "Low",
+      "postings_count": 5,
+      "fact_id": "skill_2"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": "USD 128,282–176,625 (median 168,250 annual)",
+    "top_skills": [
+      "AI",
+      "Java",
+      "Linux",
+      "Python",
+      "APIs"
+    ]
+  },
+  "outlook": "Competitive",
+  "outlook_reason": "High demand (201 active postings) suggests multiple employers hiring; assessment reflects posting demand only (no candidate supply data).",
+  "run_notes": {
+    "questions_asked": [
+      {
+        "question": "What specific type of engineer are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Which city or metropolitan area in Texas should we target?",
+        "answer": "Austin, TX"
+      }
+    ],
+    "postings_fetched": 226,
+    "postings_relevant": 201,
+    "postings_with_any_skill": 49,
+    "broadening_steps": [],
+    "assumptions": [
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted in fetch; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Skill extraction failed on batch 3: Failed to produce valid SkillBatch after primary and fallback attempts: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "Skill extraction failed on batch 4: Failed to produce valid SkillBatch after primary and fallback attempts: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "Primary model daily quota exhausted; used fallback model.",
+      "Assumed 12 months/year for 1 monthly salary posting(s).",
+      "Used deterministic templated brief fallback after structured-output failure (Failed to produce valid BriefText after primary and fallback attempts: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 12.637643539s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '12s'}]}})."
+    ]
+  },
+  "source": "Source: The Adzuna API (https://www.adzuna.com)"
+}
