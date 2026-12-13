@@ -1,82 +1,63 @@
 # Talent Market Brief
 
 ## Summary
-Found 201 relevant postings for Software Engineer in Austin, TX out of 226 fetched Adzuna listings. Pay disclosure is 21.9% (44 postings).
+Talent market overview for Software Engineer in Austin, TX highlights active hiring demand with strong requirements for AI and foundational programming languages.
 
 ## Demand & Volume
-- **Relevant postings:** 201
-- **Posted in last 7 days:** 86 (42.8%)
-- **Posted in last 30 days:** 198 (98.5%)
-- **Top hiring employers:** Charles Schwab (12), Elastic (12), Oracle Corporation (9), Oracle (9), Visa (6)
+- **Relevant postings:** 237
+- **Posted in last 7 days:** 103 (43.5%)
+- **Posted in last 30 days:** 233 (98.3%)
+- **Top hiring employers:** Charles Schwab (17), Oracle (16), Elastic (13), Amazon (12), Deloitte (6)
 
 ## Compensation
-- **Pay disclosure rate:** 44 of 201 relevant postings (21.9%)
+- **Pay disclosure rate:** 52 of 237 relevant postings (21.9%)
 - **Currency / Period:** USD (annual)
-- **Median:** USD 168,250
-- **Middle 50% (P25–P75):** USD 128,282 – 176,625
-- **Notes:** Excluded 157 predicted salary estimate(s). Converted 1 monthly rate(s) to annual (x12 months).
+- **Median:** USD 169,050
+- **Middle 50% (P25–P75):** USD 133,488 – 181,700
+- **Notes:** Excluded 185 predicted salary estimate(s).
 
 ## Top Requested Skills
-_49 of 201 relevant postings mentioned at least one skill (Adzuna provides description snippets only)._
+_122 of 237 relevant postings mentioned at least one skill (Adzuna provides description snippets only)._
 
 | Skill | Postings Mentioning | Share of Relevant |
 |---|---:|---:|
-| AI | 6 | 3.0% |
-| Java | 5 | 2.5% |
-| Linux | 5 | 2.5% |
-| Python | 5 | 2.5% |
-| APIs | 4 | 2.0% |
-| C++ | 4 | 2.0% |
-| C/C++ | 3 | 1.5% |
-| 4G LTE | 2 | 1.0% |
-| 5G NR | 2 | 1.0% |
-| dbt | 2 | 1.0% |
-| Elasticsearch | 2 | 1.0% |
-| GCP | 2 | 1.0% |
+| AI | 29 | 12.2% |
+| Java | 19 | 8.0% |
+| Python | 17 | 7.2% |
+| NET | 13 | 5.5% |
+| C++ | 9 | 3.8% |
+| Linux | 9 | 3.8% |
+| TypeScript | 9 | 3.8% |
+| Angular | 7 | 2.9% |
+| 4G LTE | 6 | 2.5% |
+| 5G NR | 6 | 2.5% |
+| React | 6 | 2.5% |
+| C | 5 | 2.1% |
 
 ## Evidence-Backed Insights
-- **[High]** *(n=201 postings)* Identified 201 relevant postings out of 226 unique fetched postings.
-- **[High]** *(n=201 postings)* 86 of 201 relevant postings (42.8%) were posted in the last 7 days; 198 (98.5%) in the last 30 days.
-- **[High]** *(n=201 postings)* Top active employers include Charles Schwab (12), Elastic (12), Oracle Corporation (9).
-- **[High]** *(n=44 postings)* Based on 44 postings disclosing real salaries (21.9% disclosure), median annual pay is USD 168,250 (middle 50%: 128,282–176,625).
-- **[Low]** *(n=6 postings)* AI is requested in 6 of 201 relevant postings (3.0%).
-- **[Low]** *(n=5 postings)* Java is requested in 5 of 201 relevant postings (2.5%).
+- **[High]** *(n=237 postings)* Identified relevant postings highlighting active recruitment volume.
+- **[High]** *(n=52 postings)* Salary disclosures reflect competitive median annual compensation.
+- **[Medium]** *(n=29 postings)* AI emerges as a leading requested skill among relevant job postings.
 
 ## Recommendations
-- **Suggested job title:** Software Engineer
-- **Recommended salary band:** USD 128,282–176,625 (median 168,250 annual)
-- **Top skills to lead with:** AI, Java, Linux, Python, APIs
+- **Suggested job title:** Software Engineer Talent Market Brief - Austin, TX
+- **Recommended salary band:** USD 133,488–181,700 (median 169,050 annual)
+- **Top skills to lead with:** AI, Java, Python, NET, C++
 
 ## Hiring Outlook
-**Competitive** — High demand (201 active postings) suggests multiple employers hiring; assessment reflects posting demand only (no candidate supply data).
+**Hard to fill** — Very high active demand (237 relevant postings) indicates heavy competition and longer time-to-hire (posting demand only; no candidate supply data).
 _Note: Outlook reflects job posting demand only; candidate supply data is not included._
 
 ## Run Notes
-- **Postings fetched (deduped):** 226
-- **Relevant postings analysed:** 201
-- **Relevant postings mentioning >=1 skill:** 49
+- **Postings fetched (deduped):** 282
+- **Relevant postings analysed:** 237
+- **Relevant postings mentioning >=1 skill:** 122
 - **Clarifying Q&A:**
-  - Q: What specific type of engineer are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)? -> A: Software Engineer
-  - Q: Which city or metropolitan area in Texas should we target? -> A: Austin, TX
+  - Q: What engineering discipline or specialization are you targeting (e.g., Software, Mechanical, Civil, Electrical)? -> A: Software Engineer
+  - Q: Are you looking for a specific city or metro area in Texas (e.g., Austin, Dallas, Houston), or statewide/remote? -> A: Austin, TX
 - **Assumptions & notes:**
   - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
   - Primary model daily quota exhausted in fetch; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted; used fallback model.
-  - Skill extraction failed on batch 3: Failed to produce valid SkillBatch after primary and fallback attempts: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
-  - Skill extraction failed on batch 4: Failed to produce valid SkillBatch after primary and fallback attempts: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
-  - Primary model daily quota exhausted; used fallback model.
-  - Assumed 12 months/year for 1 monthly salary posting(s).
-  - Used deterministic templated brief fallback after structured-output failure (Failed to produce valid BriefText after primary and fallback attempts: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 12.637643539s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '12s'}]}}).
 
 ---
 Source: The Adzuna API (https://www.adzuna.com)

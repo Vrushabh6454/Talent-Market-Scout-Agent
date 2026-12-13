@@ -57,6 +57,8 @@ class ScoutState(TypedDict, total=False):
     relevant_ids: Annotated[list[str], merge_unique_ids]
     rejected_ids: Annotated[list[str], merge_unique_ids]
     retries: int
+    search_success_count: Annotated[int, operator.add]
+    search_failure_count: Annotated[int, operator.add]
     extractions: Annotated[list[PostingSkills], operator.add]
     stats: Optional[MarketStats]
     brief: Optional[MarketBrief]
@@ -87,6 +89,8 @@ def make_initial_state(raw_request: str, *, require_plan_approval: bool = False)
         relevant_ids=[],
         rejected_ids=[],
         retries=0,
+        search_success_count=0,
+        search_failure_count=0,
         extractions=[],
         stats=None,
         brief=None,

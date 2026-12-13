@@ -73,9 +73,16 @@ def route_after_plan(state: ScoutState) -> str:
 
 
 def route_after_filter(state: ScoutState) -> Union[str, list[Send]]:
-    """Route to broaden, zero-posting write_brief, or parallel Send(analyse_batch)."""
+    """Route to write_brief on total search failure, broaden, or parallel Send(analyse_batch)."""
     relevant_ids = state.get("relevant_ids") or []
     retries = int(state.get("retries", 0))
+    all_searches_failed = (
+        int(state.get("search_success_count", 0)) == 0
+        and int(state.get("search_failure_count", 0)) > 0
+    )
+
+    if all_searches_failed and len(relevant_ids) == 0:
+        return "write_brief"
 
     if len(relevant_ids) < MIN_RELEVANT_POSTINGS and retries < MAX_BROADEN_RETRIES:
         return "broaden"

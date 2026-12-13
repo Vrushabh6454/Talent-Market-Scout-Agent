@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Callable, Optional
 
 from langchain_core.language_models import BaseChatModel
 
-from app.llm import StructuredOutputError, invoke_structured
+from app.llm import invoke_structured
 from app.prompts import build_analyse_messages
 from app.schemas import SkillBatch
 from app.state import BatchWorkerState
+
+logger = logging.getLogger(__name__)
 
 
 def make_analyse_batch_node(
@@ -35,10 +38,11 @@ def make_analyse_batch_node(
                 fallback_model=fallback_model,
             )
             return {"extractions": result.items, "notes": llm_notes}
-        except StructuredOutputError as exc:
+        except Exception as exc:
+            logger.warning("Skill extraction failed on batch %d: %s", batch_index, exc)
             return {
                 "extractions": [],
-                "notes": [f"Skill extraction failed on batch {batch_index}: {exc}"],
+                "notes": [f"Skill extraction unavailable for batch {batch_index}; skipped batch."],
             }
 
     return analyse_batch_node

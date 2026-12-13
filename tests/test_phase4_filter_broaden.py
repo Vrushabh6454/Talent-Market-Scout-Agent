@@ -101,22 +101,30 @@ def test_broaden_step_1_relaxes_seniority_in_plan_and_filter_prompt():
     assert step1_out["retries"] == 1
     assert any("relaxed seniority" in n.lower() for n in step1_out["notes"])
 
-    # Confirm filter_relevant receives the relaxed seniority instruction
+    # Verify staff/lead/associate are NOT stripped when part of the role name
+    for preserved in ("Chief of Staff", "Team Lead", "Sales Associate", "Staff Engineer"):
+        kept_out = broaden_node({"plan": SearchPlan(country="us", primary_title=preserved, location="Austin"), "retries": 0})
+        assert kept_out["plan"].primary_title == preserved
+
+    # Confirm filter_relevant receives the relaxed seniority instruction AND widened location
     fake_llm = _RecordingFakeModel(
         structured_responses=[RelevanceBatch(decisions=[RelevanceItem(id="p10", relevant=True)])]
     )
     filter_node = make_filter_relevant_node(fake_llm)
+    widened_plan = updated_plan.model_copy(update={"location": "Karnataka", "location_widened": True})
     filter_node(
         {
             "request": HiringRequest(role="Data Analyst", location="Bangalore", seniority="Senior"),
-            "plan": updated_plan,
+            "plan": widened_plan,
             "postings": {"p10": Posting(id="p10", title="Data Analyst")},
             "relevant_ids": [],
             "rejected_ids": [],
         }
     )
     system_prompt = fake_llm.recorded_structured_messages[0][0].content
+    human_prompt = fake_llm.recorded_structured_messages[0][1].content
     assert "RELAXED" in system_prompt
+    assert "Target location: Karnataka" in human_prompt
 
 
 def test_broaden_loop_stops_after_at_most_two_retries():

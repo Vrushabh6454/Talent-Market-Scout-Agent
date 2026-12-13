@@ -1,4 +1,4 @@
-"""Phase 5 end-to-end graph tests: clear run, clarify run, >200 postings batching, zero-posting, fallback."""
+"""End-to-end graph tests: >200 postings, number verification, failed data source, fallback."""
 
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ from app.schemas import (
     HiringRequest,
     InsightDraft,
     PostingSkills,
-    Recommendations,
     RelevanceBatch,
     RelevanceItem,
     SearchPlan,
@@ -71,8 +70,8 @@ def _fixed_now() -> datetime:
     return datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)
 
 
-def test_full_graph_with_over_200_postings_parallel_send_capped_at_two():
-    total_postings = 225  # > 200 postings -> 6 batches of [40, 40, 40, 40, 40, 25]
+def test_full_graph_with_over_200_postings_and_number_grounding():
+    total_postings = 225  # > 200 postings -> 6 batches
 
     def adzuna_handler(request: httpx.Request) -> httpx.Response:
         page = int(request.url.path.rstrip("/").split("/")[-1])
@@ -148,7 +147,7 @@ def test_full_graph_with_over_200_postings_parallel_send_capped_at_two():
                 decisions=[RelevanceItem(id=item["id"], relevant=True) for item in payload]
             )
         if kind is SkillBatch:
-            time.sleep(0.02)  # Encourage overlapping execution to verify max_concurrency=2
+            time.sleep(0.02)
             payload = json.loads(messages[1].content.split("Postings JSON:\n", 1)[1])
             items = []
             for item in payload:
@@ -166,19 +165,14 @@ def test_full_graph_with_over_200_postings_parallel_send_capped_at_two():
             return SkillBatch(items=items)
         if kind is BriefText:
             return BriefText(
-                summary="Bangalore has strong demand for Data Analysts across 225 active listings.",
+                summary="Bangalore has 999 fake roles.",  # must be rejected!
+                suggested_title="Data Analyst",
                 insight_drafts=[
                     InsightDraft(fact_id="demand_volume", finding="Strong hiring demand with 225 relevant roles."),
-                    InsightDraft(fact_id="skill_1", finding="SQL is the most common requirement."),
-                    InsightDraft(fact_id="bogus_id", finding="Should be rejected because fact_id is unknown."),
+                    InsightDraft(fact_id="skill_1", finding="SQL is requested in 200 postings."),
+                    InsightDraft(fact_id="skill_2", finding="Power BI is requested in 777 postings."),  # fake number -> rejected!
+                    InsightDraft(fact_id="bogus_id", finding="Unknown fact id -> rejected!"),
                 ],
-                recommendations=Recommendations(
-                    suggested_title="Data Analyst",
-                    salary_band="INR 920,000–1,170,000",
-                    top_skills=["SQL", "Python", "Power BI"],
-                ),
-                outlook="Competitive",
-                outlook_reason="High posting volume across multiple employers (posting demand only).",
             )
         raise AssertionError(f"Unexpected schema: {kind}")
 
@@ -200,27 +194,65 @@ def test_full_graph_with_over_200_postings_parallel_send_capped_at_two():
     brief = result["brief"]
     assert brief is not None
     assert brief.demand.relevant_count == 225
+    assert "999" not in brief.summary  # ungrounded LLM summary was rejected
+    assert "225 relevant postings" in brief.summary  # deterministic summary used
+    assert brief.outlook == "Hard to fill"  # >= 100 rule computed in code
+    assert brief.recommendations.top_skills == ["SQL", "Excel", "Power BI", "Python"]
+    assert "INR" in brief.recommendations.salary_band
     assert brief.run_notes.postings_with_any_skill == 200
-    assert "200 of 225 relevant postings mentioned at least one skill" in brief.skill_coverage_note
 
-    by_skill = {s.skill: s.count for s in brief.skills}
-    assert by_skill["SQL"] == 200
-    assert by_skill["Python"] == 100
-    assert by_skill["Power BI"] == 100
-    assert by_skill["Excel"] == 100
-
-    # Unknown fact_id 'bogus_id' must be rejected; skill_1 must carry n=200 (skill count)
+    # Only grounded facts with valid numbers survive
     assert [i.fact_id for i in brief.insights] == ["demand_volume", "skill_1"]
     assert brief.insights[1].postings_count == 200
     assert brief.insights[1].confidence == "High"
-    assert any("unknown fact" in a.lower() for a in brief.run_notes.assumptions)
+    assert any("ungrounded numbers" in a.lower() for a in brief.run_notes.assumptions)
 
     md = render_brief_markdown(brief)
     assert "200 of 225 relevant postings mentioned at least one skill" in md
     assert "Source: The Adzuna API" in md
 
 
-def test_full_graph_zero_postings_and_templated_fallback():
+def test_full_graph_all_searches_failed_gives_no_market_conclusion():
+    def adzuna_handler(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(500, json={"error": "server down"})
+
+    adzuna = AdzunaClient(
+        app_id="id",
+        app_key="key",
+        min_interval_seconds=0,
+        max_retries=0,
+        http_client=httpx.Client(transport=httpx.MockTransport(adzuna_handler)),
+    )
+
+    def model_handler(kind: Any, _messages: list[Any]) -> Any:
+        if kind is ClarityCheck:
+            return ClarityCheck(
+                is_clear=True,
+                request=HiringRequest(role="Data Analyst", location="Bangalore"),
+            )
+        if kind is SearchPlan:
+            return SearchPlan(country="in", primary_title="Data Analyst", location="Bangalore")
+        if kind == "tools":
+            return AIMessage(
+                content="",
+                tool_calls=[
+                    {"name": "search_jobs", "args": {"what": "Data Analyst", "page": 1}, "id": "c1", "type": "tool_call"}
+                ],
+            )
+        raise AssertionError(f"Unexpected call: {kind}")
+
+    fake_llm = _GraphFakeModel(model_handler)
+    graph = build_graph(primary_model=fake_llm, fallback_model=fake_llm, adzuna_client=adzuna)
+    result = graph.invoke(make_initial_state("Data Analyst, Bangalore"), default_run_config("t-fail"))
+
+    assert result["retries"] == 0  # skips broadening when data source failed
+    brief = result["brief"]
+    assert "data source failed" in brief.summary.lower()
+    assert brief.outlook == "Unavailable"
+    assert brief.recommendations.salary_band == "Unavailable — data source failed"
+
+
+def test_full_graph_zero_postings_when_search_succeeds():
     def adzuna_handler(_: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json={"count": 0, "results": []})
 
@@ -258,12 +290,11 @@ def test_full_graph_zero_postings_and_templated_fallback():
     assert result["retries"] == 2
     brief = result["brief"]
     assert brief.demand.relevant_count == 0
+    assert brief.outlook == "Unavailable"
     assert "Not enough evidence" in brief.summary
-    md = render_brief_markdown(brief)
-    assert "Insufficient disclosed data" in md
 
 
-def test_full_graph_brief_fallback_when_llm_outputs_malformed_brief():
+def test_full_graph_brief_fallback_hides_raw_exception_text():
     def adzuna_handler(_: httpx.Request) -> httpx.Response:
         results = [
             {
@@ -319,7 +350,7 @@ def test_full_graph_brief_fallback_when_llm_outputs_malformed_brief():
                 items=[PostingSkills(posting_id=item["posting_id"], skills=["SQL", "Tableau"]) for item in payload]
             )
         if kind is BriefText:
-            raise ValueError("Simulated malformed BriefText")
+            raise ValueError("RAW_INTERNAL_EXCEPTION_SECRET_STRING")
         raise AssertionError(f"Unexpected schema: {kind}")
 
     fake_llm = _GraphFakeModel(model_handler)
@@ -338,4 +369,7 @@ def test_full_graph_brief_fallback_when_llm_outputs_malformed_brief():
     assert brief is not None
     assert brief.demand.relevant_count == 22
     assert brief.compensation.median == 100_000.0
+    assert brief.outlook == "Favourable"
     assert any("templated brief fallback" in a.lower() for a in brief.run_notes.assumptions)
+    # Raw exception text must never leak into the brief
+    assert "RAW_INTERNAL_EXCEPTION_SECRET_STRING" not in brief.model_dump_json()

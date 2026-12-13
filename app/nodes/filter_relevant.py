@@ -1,16 +1,19 @@
-"""Relevance filtering node: classifies unchecked postings in batches without re-filtering."""
+"""Relevance filtering node: classifies unchecked postings using widened location & relaxed seniority."""
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Callable, Optional
 
 from langchain_core.language_models import BaseChatModel
 
 from app.config import BATCH_SIZE
-from app.llm import StructuredOutputError, invoke_structured
+from app.llm import invoke_structured
 from app.prompts import build_filter_messages
 from app.schemas import HiringRequest, Posting, RelevanceBatch, SearchPlan
 from app.state import ScoutState
+
+logger = logging.getLogger(__name__)
 
 
 def make_filter_relevant_node(
@@ -31,10 +34,17 @@ def make_filter_relevant_node(
 
         plan: Optional[SearchPlan] = state.get("plan")
         relaxed_seniority = bool(plan.relaxed_seniority) if plan else False
-        request = state.get("request") or HiringRequest(
+        base_request = state.get("request") or HiringRequest(
             role=plan.primary_title if plan else state.get("raw_request", ""),
             location=plan.location if plan else "",
         )
+
+        # After widening location, give filter_relevant the new plan location.
+        if plan and plan.location_widened:
+            widened_loc = plan.location or f"country-wide ({plan.country})"
+            effective_request = base_request.model_copy(update={"location": widened_loc})
+        else:
+            effective_request = base_request
 
         newly_relevant: list[str] = []
         newly_rejected: list[str] = []
@@ -44,7 +54,7 @@ def make_filter_relevant_node(
             batch = unchecked[start : start + batch_size]
             batch_ids = [p.id for p in batch]
             messages = build_filter_messages(
-                request,
+                effective_request,
                 batch,
                 relaxed_seniority=relaxed_seniority,
             )
@@ -63,9 +73,10 @@ def make_filter_relevant_node(
                         newly_relevant.append(pid)
                     else:
                         newly_rejected.append(pid)
-            except StructuredOutputError as exc:
+            except Exception as exc:
+                logger.warning("Relevance filter batch failed: %s", exc)
                 notes.append(
-                    f"Relevance filter batch failed ({exc}); kept batch postings conservatively."
+                    "Relevance filter batch unavailable; kept batch postings conservatively."
                 )
                 newly_relevant.extend(batch_ids)
 

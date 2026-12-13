@@ -18,6 +18,8 @@ MAX_CLARIFY_ROUNDS = 2
 MAX_BROADEN_RETRIES = 2
 MAX_FETCH_TOOL_CALLS = 8
 MAX_BATCH_CONCURRENCY = 2
+LLM_MIN_INTERVAL_SECONDS = 4.0
+LLM_MAX_RETRY_WAIT_SECONDS = 65.0
 
 # Adzuna API settings
 ADZUNA_BASE_URL = "https://api.adzuna.com/v1/api/jobs"
@@ -29,38 +31,36 @@ ADZUNA_RESULTS_PER_PAGE = 50
 
 @dataclass(frozen=True)
 class CountrySalaryRule:
-    """Local currency and annualization thresholds for an Adzuna country."""
+    """Local currency and annual/hourly thresholds for an Adzuna country."""
 
     currency: str
     hourly_max: float
-    monthly_max: float
     plausible_annual_min: float
     plausible_annual_max: float
 
 
 COUNTRY_SALARY_RULES: dict[str, CountrySalaryRule] = {
-    "in": CountrySalaryRule("INR", hourly_max=5_000, monthly_max=150_000, plausible_annual_min=120_000, plausible_annual_max=30_000_000),
-    "us": CountrySalaryRule("USD", hourly_max=300, monthly_max=15_000, plausible_annual_min=15_000, plausible_annual_max=1_000_000),
-    "gb": CountrySalaryRule("GBP", hourly_max=250, monthly_max=12_000, plausible_annual_min=12_000, plausible_annual_max=800_000),
-    "ca": CountrySalaryRule("CAD", hourly_max=300, monthly_max=15_000, plausible_annual_min=18_000, plausible_annual_max=1_000_000),
-    "au": CountrySalaryRule("AUD", hourly_max=350, monthly_max=18_000, plausible_annual_min=20_000, plausible_annual_max=1_200_000),
-    "de": CountrySalaryRule("EUR", hourly_max=250, monthly_max=12_000, plausible_annual_min=15_000, plausible_annual_max=800_000),
-    "fr": CountrySalaryRule("EUR", hourly_max=250, monthly_max=12_000, plausible_annual_min=15_000, plausible_annual_max=800_000),
-    "nl": CountrySalaryRule("EUR", hourly_max=250, monthly_max=12_000, plausible_annual_min=15_000, plausible_annual_max=800_000),
-    "at": CountrySalaryRule("EUR", hourly_max=250, monthly_max=12_000, plausible_annual_min=15_000, plausible_annual_max=800_000),
-    "es": CountrySalaryRule("EUR", hourly_max=200, monthly_max=10_000, plausible_annual_min=12_000, plausible_annual_max=600_000),
-    "it": CountrySalaryRule("EUR", hourly_max=200, monthly_max=10_000, plausible_annual_min=12_000, plausible_annual_max=600_000),
-    "sg": CountrySalaryRule("SGD", hourly_max=300, monthly_max=15_000, plausible_annual_min=18_000, plausible_annual_max=1_000_000),
-    "nz": CountrySalaryRule("NZD", hourly_max=300, monthly_max=15_000, plausible_annual_min=20_000, plausible_annual_max=900_000),
-    "br": CountrySalaryRule("BRL", hourly_max=500, monthly_max=25_000, plausible_annual_min=15_000, plausible_annual_max=2_000_000),
-    "pl": CountrySalaryRule("PLN", hourly_max=500, monthly_max=30_000, plausible_annual_min=24_000, plausible_annual_max=2_000_000),
-    "za": CountrySalaryRule("ZAR", hourly_max=2_000, monthly_max=100_000, plausible_annual_min=60_000, plausible_annual_max=8_000_000),
+    "in": CountrySalaryRule("INR", hourly_max=5_000, plausible_annual_min=120_000, plausible_annual_max=30_000_000),
+    "us": CountrySalaryRule("USD", hourly_max=300, plausible_annual_min=15_000, plausible_annual_max=1_000_000),
+    "gb": CountrySalaryRule("GBP", hourly_max=250, plausible_annual_min=12_000, plausible_annual_max=800_000),
+    "ca": CountrySalaryRule("CAD", hourly_max=300, plausible_annual_min=18_000, plausible_annual_max=1_000_000),
+    "au": CountrySalaryRule("AUD", hourly_max=350, plausible_annual_min=20_000, plausible_annual_max=1_200_000),
+    "de": CountrySalaryRule("EUR", hourly_max=250, plausible_annual_min=15_000, plausible_annual_max=800_000),
+    "fr": CountrySalaryRule("EUR", hourly_max=250, plausible_annual_min=15_000, plausible_annual_max=800_000),
+    "nl": CountrySalaryRule("EUR", hourly_max=250, plausible_annual_min=15_000, plausible_annual_max=800_000),
+    "at": CountrySalaryRule("EUR", hourly_max=250, plausible_annual_min=15_000, plausible_annual_max=800_000),
+    "es": CountrySalaryRule("EUR", hourly_max=200, plausible_annual_min=12_000, plausible_annual_max=600_000),
+    "it": CountrySalaryRule("EUR", hourly_max=200, plausible_annual_min=12_000, plausible_annual_max=600_000),
+    "sg": CountrySalaryRule("SGD", hourly_max=300, plausible_annual_min=18_000, plausible_annual_max=1_000_000),
+    "nz": CountrySalaryRule("NZD", hourly_max=300, plausible_annual_min=20_000, plausible_annual_max=900_000),
+    "br": CountrySalaryRule("BRL", hourly_max=500, plausible_annual_min=15_000, plausible_annual_max=2_000_000),
+    "pl": CountrySalaryRule("PLN", hourly_max=500, plausible_annual_min=24_000, plausible_annual_max=2_000_000),
+    "za": CountrySalaryRule("ZAR", hourly_max=2_000, plausible_annual_min=60_000, plausible_annual_max=8_000_000),
 }
 
 DEFAULT_SALARY_RULE = CountrySalaryRule(
     currency="USD",
     hourly_max=300,
-    monthly_max=15_000,
     plausible_annual_min=15_000,
     plausible_annual_max=1_000_000,
 )
@@ -175,8 +175,8 @@ def get_settings() -> Settings:
     return Settings(
         adzuna_app_id=os.getenv("ADZUNA_APP_ID", "").strip(),
         adzuna_app_key=os.getenv("ADZUNA_APP_KEY", "").strip(),
-        llm_provider=os.getenv("LLM_PROVIDER", "google_genai").strip() or "google_genai",
-        llm_model=os.getenv("LLM_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash",
-        llm_fallback_model=os.getenv("LLM_FALLBACK_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite",
+        llm_provider=os.getenv("LLM_PROVIDER", "groq").strip() or "groq",
+        llm_model=os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip() or "openai/gpt-oss-120b",
+        llm_fallback_model=os.getenv("LLM_FALLBACK_MODEL", "openai/gpt-oss-20b").strip() or "openai/gpt-oss-20b",
         llm_api_key=os.getenv("LLM_API_KEY", "").strip(),
     )

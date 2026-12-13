@@ -18,7 +18,6 @@ from app.schemas import (
     HiringRequest,
     InsightDraft,
     PostingSkills,
-    Recommendations,
     RelevanceBatch,
     RelevanceItem,
     SearchPlan,
@@ -107,15 +106,9 @@ def test_streamlit_execute_graph_step_handles_clarify_and_resume():
             )
         if kind is BriefText:
             return BriefText(
-                summary="Austin Software Engineer market is competitive.",
+                summary="Austin Software Engineer market shows 20 active postings.",
+                suggested_title="Software Engineer",
                 insight_drafts=[InsightDraft(fact_id="demand_volume", finding="20 active postings.")],
-                recommendations=Recommendations(
-                    suggested_title="Software Engineer",
-                    salary_band="USD 120,000",
-                    top_skills=["Python", "SQL"],
-                ),
-                outlook="Competitive",
-                outlook_reason="Steady employer demand (posting demand only).",
             )
         raise AssertionError(f"Unexpected schema: {kind}")
 

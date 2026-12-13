@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import uuid
 from typing import Any, Callable, Optional
 
@@ -12,6 +13,8 @@ from app.graph import build_graph, default_run_config
 from app.render import render_brief_markdown
 from app.schemas import MarketBrief
 from app.state import make_initial_state
+
+logger = logging.getLogger(__name__)
 
 
 @st.cache_resource
@@ -71,7 +74,14 @@ def _run_and_update_state(graph_input: Any, thread_id: str) -> None:
             st.session_state["steps_log"].append(node_name)
             st.write(f"Completed: `{node_name}`")
 
-        outcome = execute_graph_step(graph, graph_input, thread_id, on_step=_log_step)
+        try:
+            outcome = execute_graph_step(graph, graph_input, thread_id, on_step=_log_step)
+        except Exception as exc:
+            logger.exception("Streamlit graph execution failed: %s", exc)
+            status.update(label="Run failed cleanly.", state="error")
+            st.error("Unable to complete the market scout run right now. Please check API configuration and logs.")
+            return
+
         st.session_state["pending_interrupt"] = outcome["interrupt"]
         st.session_state["brief"] = outcome["brief"]
         if outcome["interrupt"] is not None:

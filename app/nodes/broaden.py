@@ -9,7 +9,7 @@ from app.schemas import SearchPlan
 from app.state import ScoutState
 
 _SENIORITY_WORDS_RE = re.compile(
-    r"\b(senior|sr\.?|junior|jr\.?|lead|principal|staff|entry[\s-]?level|associate|intern)\b",
+    r"\b(senior|sr\.?|junior|jr\.?|entry[\s-]?level|mid[\s-]?level)\b",
     re.IGNORECASE,
 )
 

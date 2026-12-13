@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import threading
 import time
 from typing import Any, Callable, Optional
@@ -18,6 +19,8 @@ from app.config import (
     get_settings,
 )
 from app.schemas import Posting
+
+logger = logging.getLogger(__name__)
 
 
 def _parse_bool_flag(value: Any) -> bool:
@@ -186,6 +189,7 @@ class AdzunaClient:
                 status = response.status_code
                 if status == 429 or 500 <= status < 600:
                     last_error = f"Adzuna API returned HTTP {status}"
+                    logger.warning("Adzuna transient HTTP %s on %s page %s", status, country_code, page)
                     if attempt < self._max_retries:
                         self._sleep(float(2**attempt))
                         continue
@@ -199,6 +203,7 @@ class AdzunaClient:
                     }
 
                 if status >= 400:
+                    logger.warning("Adzuna client HTTP %s on %s page %s", status, country_code, page)
                     return {
                         "ok": False,
                         "count": 0,
@@ -222,7 +227,9 @@ class AdzunaClient:
                 self._cache[cache_key] = result
                 return dict(result)
             except (httpx.TimeoutException, httpx.TransportError, ValueError) as exc:
-                last_error = self._sanitize_error(f"{type(exc).__name__}: {exc}")
+                sanitized_exc = self._sanitize_error(f"{type(exc).__name__}: {exc}")
+                logger.warning("Adzuna request error on %s page %s: %s", country_code, page, sanitized_exc)
+                last_error = "Adzuna API request timed out or failed."
                 if attempt < self._max_retries:
                     self._sleep(float(2**attempt))
                     continue

@@ -11,7 +11,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 
 from app.logic.dedupe import dedupe_postings
-from app.llm import StructuredOutputError, invoke_structured
+from app.llm import StructuredOutputError, invoke_structured, reset_pacing_state
 from app.nodes.approve_plan import approve_plan_node
 from app.nodes.clarify import clarify_node
 from app.nodes.fetch import make_fetch_node
@@ -95,6 +95,83 @@ def test_invoke_structured_retries_429_and_uses_fallback():
     assert any("fallback" in n.lower() for n in notes)
 
 
+def test_invoke_structured_waits_for_api_retry_delay_and_paces():
+    reset_pacing_state()
+    sleeps: list[float] = []
+    clock = [100.0]
+
+    def fake_time() -> float:
+        return clock[0]
+
+    def fake_sleep(sec: float) -> None:
+        sleeps.append(sec)
+        clock[0] += sec
+
+    primary = _FakeChatModel(
+        structured_responses=[
+            RuntimeError("429 RESOURCE_EXHAUSTED. Please retry in 12.6s."),
+            HiringRequest(role="Data Analyst", location="Bangalore"),
+        ]
+    )
+    res, _ = invoke_structured(
+        HiringRequest,
+        [],
+        primary_model=primary,
+        min_interval_seconds=4.0,
+        sleep_fn=fake_sleep,
+        time_fn=fake_time,
+    )
+    assert res.role == "Data Analyst"
+    # First wait is 13.1s (12.6s + 0.5s margin); pacing sees 13.1s already elapsed so 0 extra wait
+    assert sleeps == [13.1]
+
+    # Immediate second call within 1.0s must pace by remaining 3.0s
+    primary2 = _FakeChatModel(
+        structured_responses=[HiringRequest(role="BI Analyst", location="Bangalore")]
+    )
+    clock[0] += 1.0
+    invoke_structured(
+        HiringRequest,
+        [],
+        primary_model=primary2,
+        min_interval_seconds=4.0,
+        sleep_fn=fake_sleep,
+        time_fn=fake_time,
+    )
+    assert sleeps == [13.1, 3.0]
+    reset_pacing_state()
+
+
+def test_intake_plan_search_and_fetch_fall_back_cleanly_on_llm_errors():
+    failing_llm = _FakeChatModel(
+        structured_responses=[RuntimeError("RAW_LLM_SECRET_FAILURE")],
+        tool_responses=[RuntimeError("RAW_TOOL_LLM_FAILURE")],
+    )
+    # 1. intake fallback
+    intake = make_intake_node(failing_llm)
+    intake_out = intake(make_initial_state("Data Analyst, Bangalore"))
+    assert intake_out["is_clear"] is True
+    assert intake_out["request"].role == "Data Analyst"
+    assert intake_out["request"].location == "Bangalore"
+    assert not any("RAW_LLM_SECRET_FAILURE" in n for n in intake_out["notes"])
+
+    # 2. plan_search fallback
+    failing_plan_llm = _FakeChatModel(structured_responses=[RuntimeError("RAW_PLAN_SECRET_FAILURE")])
+    plan_node = make_plan_search_node(failing_plan_llm)
+    plan_out = plan_node({"request": intake_out["request"], "raw_request": "Data Analyst, Bangalore"})
+    assert plan_out["plan"].country == "in"
+    assert plan_out["plan"].location == "Bangalore"
+    assert not any("RAW_PLAN_SECRET_FAILURE" in n for n in plan_out["notes"])
+
+    # 3. fetch fallback
+    urls: list[str] = []
+    adzuna = _mock_adzuna_client(urls)
+    failing_fetch_llm = _FakeChatModel(tool_responses=[RuntimeError("RAW_FETCH_FAILURE")])
+    fetch_node = make_fetch_node(failing_fetch_llm, adzuna)
+    fetch_out = fetch_node({"plan": plan_out["plan"], "request": intake_out["request"], "postings": {}})
+    assert len(fetch_out["postings"]) == 2
+    assert fetch_out["search_success_count"] == 1
+    assert not any("RAW_FETCH_FAILURE" in n for n in fetch_out["notes"])
 def test_invoke_structured_raises_when_all_fail():
     primary = _FakeChatModel(structured_responses=[ValueError("bad"), ValueError("bad"), ValueError("bad")])
     fallback = _FakeChatModel(structured_responses=[ValueError("bad"), ValueError("bad"), ValueError("bad")])

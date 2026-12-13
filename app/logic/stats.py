@@ -1,8 +1,9 @@
-"""Pure Python market statistics and traceable fact generation."""
+"""Pure Python market statistics, company-name normalization, outlook rules, and facts."""
 
 from __future__ import annotations
 
-from collections import Counter
+import re
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Sequence
 
@@ -14,9 +15,26 @@ from app.schemas import (
     EmployerCount,
     Fact,
     MarketStats,
+    OutlookLevel,
     Posting,
     PostingSkills,
 )
+
+_COMPANY_SUFFIX_RE = re.compile(
+    r"(?:,|\s)+(?:pvt\.?\s*ltd\.?|private\s+limited|corporation|incorporated|limited|corp\.?|inc\.?|ltd\.?|llc|llp|plc|gmbh|co\.?)\s*\.?$",
+    re.IGNORECASE,
+)
+
+
+def normalize_company_name(name: str) -> str:
+    """Strip common trailing legal suffixes (Corporation, Ltd, Inc, LLC, etc.) for grouping."""
+    cleaned = re.sub(r"\s+", " ", name.strip()).rstrip("., ")
+    while True:
+        updated = _COMPANY_SUFFIX_RE.sub("", cleaned).strip().rstrip("., ")
+        if not updated or updated == cleaned:
+            break
+        cleaned = updated
+    return cleaned
 
 
 def _parse_created_dt(created: Optional[str]) -> Optional[datetime]:
@@ -39,14 +57,15 @@ def compute_demand(
     *,
     now: Optional[datetime] = None,
 ) -> Demand:
-    """Compute posting volume, 7d/30d recency, and top 5 hiring employers."""
+    """Compute posting volume, 7d/30d recency, and top 5 normalized hiring employers."""
     ref_now = now or datetime.now(timezone.utc)
     cutoff_7 = ref_now - timedelta(days=7)
     cutoff_30 = ref_now - timedelta(days=30)
 
     count_7 = 0
     count_30 = 0
-    employers: Counter[str] = Counter()
+    employer_counts: Counter[str] = Counter()
+    employer_variants: dict[str, Counter[str]] = defaultdict(Counter)
 
     for p in relevant_postings:
         dt = _parse_created_dt(p.created)
@@ -56,14 +75,21 @@ def compute_demand(
             if dt >= cutoff_30:
                 count_30 += 1
 
-        company = p.company.strip()
-        if company and company.lower() != "unknown":
-            employers[company] += 1
+        raw_company = p.company.strip()
+        if raw_company and raw_company.lower() != "unknown":
+            base = normalize_company_name(raw_company)
+            if base:
+                key = base.lower()
+                employer_counts[key] += 1
+                employer_variants[key][base] += 1
 
     total = len(relevant_postings)
     top_employers = [
-        EmployerCount(name=name, count=cnt)
-        for name, cnt in employers.most_common(5)
+        EmployerCount(
+            name=employer_variants[key].most_common(1)[0][0],
+            count=cnt,
+        )
+        for key, cnt in employer_counts.most_common(5)
     ]
 
     return Demand(
@@ -73,6 +99,38 @@ def compute_demand(
         share_last_7_days=round(count_7 / total, 4) if total > 0 else 0.0,
         share_last_30_days=round(count_30 / total, 4) if total > 0 else 0.0,
         top_employers=top_employers,
+    )
+
+
+def compute_outlook(stats: MarketStats) -> tuple[OutlookLevel, str]:
+    """Determine hiring outlook deterministically from posting demand volume.
+
+    Rule (posting demand only; no candidate supply data):
+    - relevant_count == 0: Unavailable
+    - relevant_count >= 100: Hard to fill (very high active demand / time-to-hire pressure)
+    - 25 <= relevant_count < 100: Competitive (active multi-employer competition)
+    - 1 <= relevant_count < 25: Favourable (lower posting competition; thin-sample note if < 10)
+    """
+    n = stats.relevant_count
+    if n <= 0:
+        return (
+            "Unavailable",
+            "No relevant postings available; no hiring outlook can be determined.",
+        )
+    if n >= 100:
+        return (
+            "Hard to fill",
+            f"Very high active demand ({n} relevant postings) indicates heavy competition and longer time-to-hire (posting demand only; no candidate supply data).",
+        )
+    if n >= 25:
+        return (
+            "Competitive",
+            f"Strong employer activity ({n} relevant postings) means pay and job-ad quality matter (posting demand only; no candidate supply data).",
+        )
+    thin_note = " Directional only due to small sample size." if n < 10 else ""
+    return (
+        "Favourable",
+        f"Moderate posting volume ({n} relevant postings) suggests lower employer competition (posting demand only; no candidate supply data).{thin_note}",
     )
 
 

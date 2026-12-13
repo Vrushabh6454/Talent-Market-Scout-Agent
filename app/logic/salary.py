@@ -1,4 +1,4 @@
-"""Pure Python salary normalization, annualization, and quartile computation."""
+"""Pure Python salary normalization, hourly annualization, and quartile computation."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def compute_compensation(
 
     annual_salaries: list[float] = []
     hourly_converted = 0
-    monthly_converted = 0
+    ambiguous_dropped = 0
     outliers_dropped = 0
     predicted_dropped = 0
 
@@ -44,12 +44,13 @@ def compute_compensation(
         else:
             midpoint = float(lo if lo is not None else hi)  # type: ignore[arg-type]
 
+        # Only convert clearly hourly rates; never guess monthly pay from a low number alone.
         if midpoint <= rule.hourly_max:
             annual = midpoint * 2080.0
             hourly_converted += 1
-        elif midpoint <= rule.monthly_max:
-            annual = midpoint * 12.0
-            monthly_converted += 1
+        elif midpoint < rule.plausible_annual_min:
+            ambiguous_dropped += 1
+            continue
         else:
             annual = midpoint
 
@@ -68,8 +69,12 @@ def compute_compensation(
         note_parts.append(f"Excluded {predicted_dropped} predicted salary estimate(s).")
     if hourly_converted:
         note_parts.append(f"Converted {hourly_converted} hourly rate(s) to annual (x2080 hours).")
-    if monthly_converted:
-        note_parts.append(f"Converted {monthly_converted} monthly rate(s) to annual (x12 months).")
+    if ambiguous_dropped:
+        msg = (
+            f"Dropped {ambiguous_dropped} ambiguous low salary value(s) without an explicit pay period."
+        )
+        note_parts.append(msg)
+        notes.append(msg)
     if outliers_dropped:
         note_parts.append(f"Dropped {outliers_dropped} implausible salary outlier(s).")
 
@@ -85,8 +90,6 @@ def compute_compensation(
 
     if hourly_converted:
         notes.append(f"Assumed 2080 hours/year for {hourly_converted} hourly salary posting(s).")
-    if monthly_converted:
-        notes.append(f"Assumed 12 months/year for {monthly_converted} monthly salary posting(s).")
 
     if disclosed_count < MIN_SALARIES_FOR_BAND:
         note_parts.append(

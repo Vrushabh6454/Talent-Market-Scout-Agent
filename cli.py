@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import uuid
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -14,6 +15,8 @@ from app.graph import build_graph, default_run_config
 from app.render import render_brief_markdown
 from app.schemas import MarketBrief
 from app.state import make_initial_state
+
+logger = logging.getLogger(__name__)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -181,13 +184,18 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("Hiring request cannot be empty.")
         return 1
 
-    run_cli(
-        raw_request,
-        approve_plan=args.approve_plan,
-        save_sample=args.save_sample,
-        output_dir=args.output_dir,
-        print_json=args.json,
-    )
+    try:
+        run_cli(
+            raw_request,
+            approve_plan=args.approve_plan,
+            save_sample=args.save_sample,
+            output_dir=args.output_dir,
+            print_json=args.json,
+        )
+    except Exception as exc:
+        logger.exception("CLI run failed: %s", exc)
+        print("Run failed cleanly due to an unexpected error. Check logs for details.")
+        return 1
     return 0
 
 
