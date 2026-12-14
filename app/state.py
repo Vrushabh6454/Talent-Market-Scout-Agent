@@ -60,6 +60,8 @@ class ScoutState(TypedDict, total=False):
     search_success_count: Annotated[int, operator.add]
     search_failure_count: Annotated[int, operator.add]
     extractions: Annotated[list[PostingSkills], operator.add]
+    skill_batches_total: Annotated[int, operator.add]
+    skill_batches_failed: Annotated[int, operator.add]
     stats: Optional[MarketStats]
     brief: Optional[MarketBrief]
     notes: Annotated[list[str], operator.add]
@@ -92,6 +94,8 @@ def make_initial_state(raw_request: str, *, require_plan_approval: bool = False)
         search_success_count=0,
         search_failure_count=0,
         extractions=[],
+        skill_batches_total=0,
+        skill_batches_failed=0,
         stats=None,
         brief=None,
         notes=[],

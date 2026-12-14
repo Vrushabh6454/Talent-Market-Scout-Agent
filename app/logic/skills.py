@@ -10,7 +10,8 @@ from app.config import SKILL_ALIASES
 from app.schemas import PostingSkills, SkillCount
 
 _SPACE_RE = re.compile(r"\s+")
-_EDGE_PUNCT_RE = re.compile(r"^[\s,.;:!?()\[\]]+|[\s,.;:!?()\[\]]+$")
+# Preserve leading '.' for skills like '.NET' while stripping punctuation edges.
+_EDGE_PUNCT_RE = re.compile(r"^[\s,;!?()\[\]]+|[\s,.;:!?()\[\]]+$")
 
 
 def normalize_skill(raw_skill: str) -> str:

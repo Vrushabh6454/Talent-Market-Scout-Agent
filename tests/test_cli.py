@@ -116,7 +116,6 @@ def test_cli_interactive_clarify_and_approve_plan_save_sample(tmp_path):
         if kind is BriefText:
             return BriefText(
                 summary="Austin has 20 relevant Software Engineer roles.",
-                suggested_title="Software Engineer",
                 insight_drafts=[InsightDraft(fact_id="demand_volume", finding="20 relevant roles active.")],
             )
         raise AssertionError(f"Unexpected call: {kind}")

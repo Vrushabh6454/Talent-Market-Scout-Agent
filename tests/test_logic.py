@@ -59,11 +59,13 @@ def test_skill_normalization_merges_aliases_and_case_variants():
     assert normalize_skill("PowerBI ") == "Power BI"
     assert normalize_skill("k8s") == "Kubernetes"
     assert normalize_skill("analytics") == normalize_skill("Analytics") == "Analytics"
+    assert normalize_skill("Artificial Intelligence") == normalize_skill("AI") == "AI"
+    assert normalize_skill(".NET") == normalize_skill(".net") == normalize_skill("dotnet") == ".NET"
 
     extractions = [
-        PostingSkills(posting_id="p1", skills=["postgres", "PostgreSQL", "DataOps", "python3"]),
-        PostingSkills(posting_id="p2", skills=["dataops", "PowerBI", "analytics"]),
-        PostingSkills(posting_id="p3", skills=["Analytics"]),
+        PostingSkills(posting_id="p1", skills=["postgres", "PostgreSQL", "DataOps", "python3", "Artificial Intelligence"]),
+        PostingSkills(posting_id="p2", skills=["dataops", "PowerBI", "analytics", "AI", ".NET"]),
+        PostingSkills(posting_id="p3", skills=["Analytics", ".net"]),
     ]
     skills, with_any = aggregate_skills(["p1", "p2", "p3"], extractions)
     assert with_any == 3
@@ -73,6 +75,9 @@ def test_skill_normalization_merges_aliases_and_case_variants():
     assert "dataops" not in by_name
     assert by_name["Analytics"].count == 2
     assert "analytics" not in by_name
+    assert by_name["AI"].count == 2
+    assert "Artificial Intelligence" not in by_name
+    assert by_name[".NET"].count == 2
 
 
 def test_company_suffix_normalization_merges_corp_and_ltd():

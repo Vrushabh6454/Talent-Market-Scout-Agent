@@ -142,6 +142,8 @@ def compute_market_stats(
     country: str,
     requested_currency: Optional[str] = None,
     location_widened: bool = False,
+    skill_batches_total: int = 0,
+    skill_batches_failed: int = 0,
     now: Optional[datetime] = None,
 ) -> tuple[MarketStats, list[str]]:
     """Compute all demand, compensation, skill, and traceable fact metrics in pure Python."""
@@ -211,18 +213,20 @@ def compute_market_stats(
             f"Only {compensation.disclosed_count} of {rel_count} relevant postings disclosed "
             f"non-predicted pay ({compensation.disclosure_rate * 100:.1f}%); insufficient data for a band."
         )
+    comp_confidence = assign_confidence(
+        compensation.disclosed_count,
+        "compensation",
+        disclosure_rate=compensation.disclosure_rate,
+        location_widened=location_widened,
+    )
+    compensation = compensation.model_copy(update={"confidence": comp_confidence})
     facts.append(
         Fact(
             fact_id="compensation_band",
             category="compensation",
             statement=comp_stmt,
             postings_count=compensation.disclosed_count,
-            confidence=assign_confidence(
-                compensation.disclosed_count,
-                "compensation",
-                disclosure_rate=compensation.disclosure_rate,
-                location_widened=location_widened,
-            ),
+            confidence=comp_confidence,
         )
     )
 
@@ -249,6 +253,8 @@ def compute_market_stats(
         total_fetched=len(postings),
         relevant_count=rel_count,
         postings_with_any_skill=postings_with_any_skill,
+        skill_batches_total=skill_batches_total,
+        skill_batches_failed=skill_batches_failed,
         demand=demand,
         compensation=compensation,
         skills=skills,

@@ -57,6 +57,8 @@ def render_brief_markdown(brief: MarketBrief) -> str:
         lines.append("|---|---:|---:|")
         for sk in brief.skills[:12]:
             lines.append(f"| {sk.skill} | {sk.count} | {sk.share_of_relevant * 100:.1f}% |")
+    elif brief.run_notes.skill_batches_failed > 0:
+        lines.append("Skill analysis failed; no skill breakdown is available.")
     else:
         lines.append("No skills extracted from available snippets.")
     lines.append("")
@@ -89,7 +91,10 @@ def render_brief_markdown(brief: MarketBrief) -> str:
     lines.append("## Run Notes")
     lines.append(f"- **Postings fetched (deduped):** {rn.postings_fetched}")
     lines.append(f"- **Relevant postings analysed:** {rn.postings_relevant}")
-    lines.append(f"- **Relevant postings mentioning >=1 skill:** {rn.postings_with_any_skill}")
+    if rn.skill_batches_failed > 0 and rn.postings_with_any_skill == 0:
+        lines.append("- **Skill extraction:** Skill analysis failed")
+    else:
+        lines.append(f"- **Relevant postings mentioning >=1 skill:** {rn.postings_with_any_skill}")
     if rn.questions_asked:
         lines.append("- **Clarifying Q&A:**")
         for qa in rn.questions_asked:

@@ -16,6 +16,47 @@ from app.state import make_initial_state
 
 logger = logging.getLogger(__name__)
 
+FRIENDLY_STEP_NAMES: dict[str, str] = {
+    "intake": "Understanding hiring request",
+    "clarify": "Clarifying details with you",
+    "plan_search": "Planning job search",
+    "approve_plan": "Approving search plan",
+    "fetch": "Fetching job postings",
+    "filter_relevant": "Filtering relevant postings",
+    "broaden": "Broadening search criteria",
+    "analyse_batch": "Extracting skills from postings",
+    "aggregate": "Computing market statistics",
+    "write_brief": "Writing market brief",
+}
+
+
+def friendly_step_name(node_name: str) -> str:
+    """Map internal graph node names to user-friendly labels."""
+    return FRIENDLY_STEP_NAMES.get(node_name, node_name)
+
+
+def collect_brief_warnings(brief: MarketBrief) -> list[str]:
+    """Return human-readable warnings if any step used a fallback or failed."""
+    warnings: list[str] = []
+    rn = brief.run_notes
+    if rn.skill_batches_failed > 0:
+        if rn.postings_with_any_skill == 0:
+            warnings.append(
+                f"Skill analysis failed across all {rn.skill_batches_failed} batch(es); skills could not be extracted."
+            )
+        else:
+            warnings.append(
+                f"Skill analysis failed on {rn.skill_batches_failed} of {rn.skill_batches_total} batch(es); skill counts are partial."
+            )
+    if brief.outlook == "Unavailable":
+        warnings.append(brief.outlook_reason)
+    for note in rn.assumptions:
+        low = note.lower()
+        if any(tok in low for tok in ("fallback", "failed", "unavailable", "rejected")):
+            if note not in warnings:
+                warnings.append(note)
+    return warnings
+
 
 @st.cache_resource
 def get_compiled_graph():
@@ -72,7 +113,7 @@ def _run_and_update_state(graph_input: Any, thread_id: str) -> None:
     with st.status("Running Talent Market Scout...", expanded=True) as status:
         def _log_step(node_name: str) -> None:
             st.session_state["steps_log"].append(node_name)
-            st.write(f"Completed: `{node_name}`")
+            st.write(f"Completed: {friendly_step_name(node_name)}")
 
         try:
             outcome = execute_graph_step(graph, graph_input, thread_id, on_step=_log_step)
@@ -132,6 +173,10 @@ def _render_interrupt_form(payload: dict[str, Any], thread_id: str) -> None:
 
 
 def _render_brief(brief: MarketBrief) -> None:
+    warnings = collect_brief_warnings(brief)
+    if warnings:
+        st.warning("Some steps used a fallback or encountered an issue:\n\n" + "\n".join(f"- {w}" for w in warnings))
+
     d = brief.demand
     c = brief.compensation
     median_display = f"{c.currency} {c.median:,.0f}" if c.median is not None else "Insufficient data"
@@ -139,6 +184,7 @@ def _render_brief(brief: MarketBrief) -> None:
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Relevant Postings", d.relevant_count)
     col2.metric("Median Pay", median_display)
+    col2.caption(f"{c.disclosed_count} postings · {c.confidence} confidence")
     col3.metric("Pay Disclosure", f"{c.disclosure_rate * 100:.1f}%")
     col4.metric("Hiring Outlook", brief.outlook)
 
@@ -168,7 +214,8 @@ def _render_brief(brief: MarketBrief) -> None:
         st.code(json_str, language="json")
 
     with tab_notes:
-        st.write("Executed graph steps:", st.session_state.get("steps_log", []))
+        friendly_steps = [friendly_step_name(s) for s in st.session_state.get("steps_log", [])]
+        st.write("Completed steps:", friendly_steps)
         st.json(brief.run_notes.model_dump())
 
 

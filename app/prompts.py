@@ -182,7 +182,7 @@ def build_brief_messages(
         content=(
             "You are writing a concise, client-ready Talent Market Brief for a Customer Success Manager.\n"
             "CRITICAL GROUNDING RULES:\n"
-            "- Return ONLY summary, suggested_title, and insight_drafts (salary_band, top_skills, and outlook are computed in code).\n"
+            "- Return ONLY summary and insight_drafts (suggested_title, salary_band, top_skills, and outlook are computed in code).\n"
             "- Every insight in insight_drafts MUST cite an exact fact_id from the Facts list.\n"
             "- NEVER include any number in summary or an insight finding unless that exact number appears in the Facts list."
         )

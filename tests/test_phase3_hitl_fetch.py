@@ -156,12 +156,24 @@ def test_intake_plan_search_and_fetch_fall_back_cleanly_on_llm_errors():
     assert not any("RAW_LLM_SECRET_FAILURE" in n for n in intake_out["notes"])
 
     # 2. plan_search fallback
-    failing_plan_llm = _FakeChatModel(structured_responses=[RuntimeError("RAW_PLAN_SECRET_FAILURE")])
+    failing_plan_llm = _FakeChatModel(
+        structured_responses=[
+            RuntimeError("RAW_PLAN_SECRET_FAILURE"),
+            RuntimeError("RAW_PLAN_SECRET_FAILURE"),
+            RuntimeError("RAW_PLAN_SECRET_FAILURE"),
+        ]
+    )
     plan_node = make_plan_search_node(failing_plan_llm)
     plan_out = plan_node({"request": intake_out["request"], "raw_request": "Data Analyst, Bangalore"})
     assert plan_out["plan"].country == "in"
     assert plan_out["plan"].location == "Bangalore"
     assert not any("RAW_PLAN_SECRET_FAILURE" in n for n in plan_out["notes"])
+
+    # 2b. plan_search whole-word matching ('Lucknow' / 'Sauk' must NOT match 'uk')
+    lucknow_plan = plan_node({"request": HiringRequest(role="Analyst", location="Lucknow, India"), "raw_request": "Analyst, Lucknow, India"})
+    assert lucknow_plan["plan"].country == "in"
+    sauk_plan = plan_node({"request": HiringRequest(role="Analyst", location="Sauk"), "raw_request": "Analyst, Sauk"})
+    assert sauk_plan["plan"].country == "us"
 
     # 3. fetch fallback
     urls: list[str] = []

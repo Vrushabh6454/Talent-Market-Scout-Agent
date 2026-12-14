@@ -107,7 +107,6 @@ def test_streamlit_execute_graph_step_handles_clarify_and_resume():
         if kind is BriefText:
             return BriefText(
                 summary="Austin Software Engineer market shows 20 active postings.",
-                suggested_title="Software Engineer",
                 insight_drafts=[InsightDraft(fact_id="demand_volume", finding="20 active postings.")],
             )
         raise AssertionError(f"Unexpected schema: {kind}")
@@ -130,8 +129,14 @@ def test_streamlit_execute_graph_step_handles_clarify_and_resume():
 
 
 class _DummyCol:
+    def __init__(self):
+        self.captions: list[str] = []
+
     def metric(self, *_args, **_kwargs):
         return None
+
+    def caption(self, text: str):
+        self.captions.append(text)
 
     def download_button(self, *_args, **_kwargs):
         return None
@@ -143,6 +148,8 @@ class _DummySt:
         self.checkbox_calls: list[tuple[str, bool]] = []
         self.text_inputs: list[str] = []
         self.warnings: list[str] = []
+        self.captions: list[str] = []
+        self.all_cols: list[_DummyCol] = []
 
     def set_page_config(self, **_kwargs):
         return None
@@ -150,7 +157,8 @@ class _DummySt:
     def title(self, *_args, **_kwargs):
         return None
 
-    def caption(self, *_args, **_kwargs):
+    def caption(self, text: str, *_args, **_kwargs):
+        self.captions.append(text)
         return None
 
     def header(self, *_args, **_kwargs):
@@ -187,7 +195,11 @@ class _DummySt:
         return None
 
     def columns(self, n: int):
-        return [_DummyCol() for _ in range(n)]
+        cols = [_DummyCol() for _ in range(n)]
+        if n == 4:
+            self.metric_cols = cols
+        self.all_cols.extend(cols)
+        return cols
 
     def tabs(self, names: list[str]):
         return [nullcontext() for _ in names]
@@ -224,3 +236,51 @@ def test_streamlit_main_renders_with_plan_approval_off_and_interrupt_forms(monke
     assert "Clarification needed (round 1)" in dummy.warnings
     assert "Which engineering field?" in dummy.text_inputs
     assert "Which city?" in dummy.text_inputs
+
+    # Verify friendly step names, fallback/failure warning banner, and Median Pay caption
+    assert streamlit_app.friendly_step_name("analyse_batch") == "Extracting skills from postings"
+    from app.schemas import Compensation, Demand, MarketBrief, Recommendations, RunNotes
+
+    dummy.warnings.clear()
+    brief = MarketBrief(
+        summary="Test summary.",
+        demand=Demand(
+            relevant_count=40,
+            posted_last_7_days=10,
+            posted_last_30_days=40,
+            share_last_7_days=0.25,
+            share_last_30_days=1.0,
+        ),
+        compensation=Compensation(
+            disclosed_count=8,
+            disclosure_rate=0.20,
+            currency="INR",
+            median=1_200_000.0,
+            p25=900_000.0,
+            p75=1_500_000.0,
+            confidence="Low",
+        ),
+        skills=[],
+        skill_coverage_note="Skill analysis failed across 1 of 1 batch(es); skills could not be extracted.",
+        insights=[],
+        recommendations=Recommendations(
+            suggested_title="AI Engineer",
+            salary_band="INR 900,000–1,500,000",
+            top_skills=[],
+        ),
+        outlook="Competitive",
+        outlook_reason="Competitive demand.",
+        run_notes=RunNotes(
+            postings_fetched=40,
+            postings_relevant=40,
+            postings_with_any_skill=0,
+            skill_batches_total=1,
+            skill_batches_failed=1,
+            assumptions=["Used fallback model."],
+        ),
+    )
+    streamlit_app._render_brief(brief)
+    assert len(dummy.warnings) == 1
+    assert "Skill analysis failed" in dummy.warnings[0]
+    assert "Used fallback model." in dummy.warnings[0]
+    assert "8 postings · Low confidence" in dummy.metric_cols[1].captions

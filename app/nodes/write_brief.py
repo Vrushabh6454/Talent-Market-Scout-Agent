@@ -204,7 +204,6 @@ def _templated_brief_text(request: HiringRequest, stats: MarketStats) -> BriefTe
     drafts = [InsightDraft(fact_id=f.fact_id, finding=f.statement) for f in stats.facts[:6]]
     return BriefText(
         summary=_templated_summary(request, stats),
-        suggested_title=request.role,
         insight_drafts=drafts,
     )
 
@@ -266,10 +265,26 @@ def make_write_brief_node(
             )
             summary = _templated_summary(request, stats)
 
-        # Reject insights with unknown fact_id or numbers not in that fact's statement.
+        # Build grounded insights using each fact's exact code-computed statement (with real numbers).
+        # Always include demand, pay (compensation_band), and top skills alongside valid LLM picks.
         grounded_insights: list[Insight] = []
+        seen_fact_ids: set[str] = set()
         rejected_unknown = 0
         rejected_ungrounded_num = 0
+
+        def _add_fact_insight(fact: Fact) -> None:
+            if fact.fact_id in seen_fact_ids:
+                return
+            seen_fact_ids.add(fact.fact_id)
+            grounded_insights.append(
+                Insight(
+                    finding=fact.statement,
+                    confidence=fact.confidence,
+                    postings_count=fact.postings_count,
+                    fact_id=fact.fact_id,
+                )
+            )
+
         for draft in brief_text.insight_drafts:
             fact = fact_map.get(draft.fact_id)
             if fact is None:
@@ -284,14 +299,20 @@ def make_write_brief_node(
                 )
                 rejected_ungrounded_num += 1
                 continue
-            grounded_insights.append(
-                Insight(
-                    finding=draft.finding,
-                    confidence=fact.confidence,
-                    postings_count=fact.postings_count,
-                    fact_id=fact.fact_id,
-                )
-            )
+            _add_fact_insight(fact)
+
+        # Ensure pay and top skills (plus core demand) are always represented with real numbers.
+        must_include_ids = [
+            "demand_volume",
+            "demand_recency",
+            "compensation_band",
+            "skill_1",
+            "skill_2",
+            "skill_3",
+        ]
+        for fid in must_include_ids:
+            if fid in fact_map:
+                _add_fact_insight(fact_map[fid])
 
         if rejected_unknown:
             all_notes.append(
@@ -302,30 +323,32 @@ def make_write_brief_node(
                 f"Rejected {rejected_ungrounded_num} LLM insight(s) containing numbers not in facts."
             )
 
-        if not grounded_insights:
-            grounded_insights = [
-                Insight(
-                    finding=f.statement,
-                    confidence=f.confidence,
-                    postings_count=f.postings_count,
-                    fact_id=f.fact_id,
-                )
-                for f in stats.facts[:6]
-            ]
-
-        # Build salary_band, top_skills, and outlook strictly in code.
+        # Build suggested_title, salary_band, top_skills, and outlook strictly in code.
         recommendations = Recommendations(
-            suggested_title=brief_text.suggested_title.strip() or request.role,
+            suggested_title=request.role,
             salary_band=_build_salary_band(stats),
             top_skills=[s.skill for s in stats.skills[:5]],
         )
         outlook, outlook_reason = compute_outlook(stats)
 
         broadening, assumptions = _split_notes(all_notes)
-        skill_coverage_note = (
-            f"{stats.postings_with_any_skill} of {stats.relevant_count} relevant postings "
-            "mentioned at least one skill (Adzuna provides description snippets only)."
-        )
+        if stats.skill_batches_failed > 0 and stats.postings_with_any_skill == 0:
+            skill_coverage_note = (
+                f"Skill analysis failed across {stats.skill_batches_failed} of "
+                f"{stats.skill_batches_total} batch(es); skills could not be extracted."
+            )
+        elif stats.skill_batches_failed > 0:
+            skill_coverage_note = (
+                f"{stats.postings_with_any_skill} of {stats.relevant_count} relevant postings "
+                f"mentioned at least one skill (partial: skill analysis failed on "
+                f"{stats.skill_batches_failed} of {stats.skill_batches_total} batch(es); "
+                "Adzuna provides description snippets only)."
+            )
+        else:
+            skill_coverage_note = (
+                f"{stats.postings_with_any_skill} of {stats.relevant_count} relevant postings "
+                "mentioned at least one skill (Adzuna provides description snippets only)."
+            )
 
         brief = MarketBrief(
             summary=summary,
@@ -342,6 +365,8 @@ def make_write_brief_node(
                 postings_fetched=len(state.get("postings") or {}),
                 postings_relevant=stats.relevant_count,
                 postings_with_any_skill=stats.postings_with_any_skill,
+                skill_batches_total=stats.skill_batches_total,
+                skill_batches_failed=stats.skill_batches_failed,
                 broadening_steps=broadening,
                 assumptions=assumptions,
             ),

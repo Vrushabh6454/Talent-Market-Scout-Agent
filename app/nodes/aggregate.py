@@ -35,6 +35,8 @@ def make_aggregate_node(
             country=country,
             requested_currency=requested_currency,
             location_widened=location_widened,
+            skill_batches_total=int(state.get("skill_batches_total", 0)),
+            skill_batches_failed=int(state.get("skill_batches_failed", 0)),
             now=now,
         )
 

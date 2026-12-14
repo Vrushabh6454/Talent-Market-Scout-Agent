@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any, Callable, Optional
 
 from langchain_core.language_models import BaseChatModel
@@ -48,8 +49,10 @@ def _fallback_plan(request: HiringRequest) -> SearchPlan:
     loc_lower = request.location.strip().lower()
     country = "us"
     broad = ""
-    for hint, (code, region) in _LOCATION_COUNTRY_HINTS.items():
-        if hint in loc_lower:
+    for hint, (code, region) in sorted(
+        _LOCATION_COUNTRY_HINTS.items(), key=lambda kv: -len(kv[0])
+    ):
+        if re.search(rf"\b{re.escape(hint)}\b", loc_lower):
             country = code
             broad = region
             break
