@@ -1,18 +1,14 @@
 {
-  "summary": "Analysis of the market for Data Analyst roles in Bangalore indicates steady hiring activity with active demand across multiple employers.",
+  "summary": "The Bangalore Data Analyst market shows solid activity with 76 relevant postings identified from 145 fetched listings. Nearly a third of these roles were posted within the last week, and all were posted in the past month. Leading employers include Eurofins GSC IT DC, Smiths Detection, and India’s first online school. Salary transparency is low, but disclosed data points to a median annual compensation of INR 1,450,000. Core skill demands center on Analytics, Reporting, and SQL, each appearing in roughly eight to nine percent of postings.",
   "demand": {
-    "relevant_count": 101,
-    "posted_last_7_days": 32,
-    "posted_last_30_days": 101,
-    "share_last_7_days": 0.3168,
+    "relevant_count": 76,
+    "posted_last_7_days": 23,
+    "posted_last_30_days": 76,
+    "share_last_7_days": 0.3026,
     "share_last_30_days": 1.0,
     "top_employers": [
       {
         "name": "Eurofins GSC IT DC",
-        "count": 6
-      },
-      {
-        "name": "Kroger Capability Center",
         "count": 3
       },
       {
@@ -26,140 +22,168 @@
       {
         "name": "Target",
         "count": 2
+      },
+      {
+        "name": "Euromonitor",
+        "count": 2
       }
     ]
   },
   "compensation": {
-    "disclosed_count": 6,
-    "disclosure_rate": 0.0594,
+    "disclosed_count": 5,
+    "disclosure_rate": 0.0658,
     "currency": "INR",
     "period": "annual",
-    "median": 1275000.0,
-    "p25": 800000.0,
-    "p75": 1562500.0,
+    "median": 1450000.0,
+    "p25": 1100000.0,
+    "p75": 1600000.0,
+    "confidence": "Low",
     "note": ""
   },
   "skills": [
     {
-      "skill": "Business Intelligence",
-      "count": 10,
-      "share_of_relevant": 0.099
-    },
-    {
-      "skill": "Data Analytics",
-      "count": 9,
-      "share_of_relevant": 0.0891
-    },
-    {
       "skill": "Analytics",
-      "count": 8,
-      "share_of_relevant": 0.0792
-    },
-    {
-      "skill": "Artificial Intelligence",
-      "count": 8,
-      "share_of_relevant": 0.0792
-    },
-    {
-      "skill": "SQL",
-      "count": 8,
-      "share_of_relevant": 0.0792
+      "count": 7,
+      "share_of_relevant": 0.0921
     },
     {
       "skill": "Reporting",
-      "count": 7,
-      "share_of_relevant": 0.0693
+      "count": 6,
+      "share_of_relevant": 0.0789
+    },
+    {
+      "skill": "SQL",
+      "count": 6,
+      "share_of_relevant": 0.0789
     },
     {
       "skill": "AI",
       "count": 4,
-      "share_of_relevant": 0.0396
+      "share_of_relevant": 0.0526
+    },
+    {
+      "skill": "Data Analytics",
+      "count": 4,
+      "share_of_relevant": 0.0526
+    },
+    {
+      "skill": "Data Governance",
+      "count": 4,
+      "share_of_relevant": 0.0526
     },
     {
       "skill": "Data Science",
       "count": 4,
-      "share_of_relevant": 0.0396
+      "share_of_relevant": 0.0526
     },
     {
-      "skill": "Power BI",
-      "count": 4,
-      "share_of_relevant": 0.0396
-    },
-    {
-      "skill": "Salesforce",
-      "count": 4,
-      "share_of_relevant": 0.0396
-    },
-    {
-      "skill": "Application Development",
+      "skill": "Data Management",
       "count": 3,
-      "share_of_relevant": 0.0297
+      "share_of_relevant": 0.0395
     },
     {
       "skill": "Data Quality",
       "count": 3,
-      "share_of_relevant": 0.0297
+      "share_of_relevant": 0.0395
     },
     {
-      "skill": "Intelligent Automation",
+      "skill": "GIS",
       "count": 3,
-      "share_of_relevant": 0.0297
+      "share_of_relevant": 0.0395
+    },
+    {
+      "skill": "Power BI",
+      "count": 3,
+      "share_of_relevant": 0.0395
     },
     {
       "skill": "Python",
       "count": 3,
-      "share_of_relevant": 0.0297
+      "share_of_relevant": 0.0395
     },
     {
-      "skill": "Agile",
+      "skill": "Risk Analytics",
+      "count": 3,
+      "share_of_relevant": 0.0395
+    },
+    {
+      "skill": "Alternative Assets",
       "count": 2,
-      "share_of_relevant": 0.0198
+      "share_of_relevant": 0.0263
+    },
+    {
+      "skill": "Business Intelligence",
+      "count": 2,
+      "share_of_relevant": 0.0263
     }
   ],
-  "skill_coverage_note": "63 of 101 relevant postings mentioned at least one skill (Adzuna provides description snippets only).",
+  "skill_coverage_note": "50 of 76 relevant postings mentioned at least one skill (Adzuna provides description snippets only).",
   "insights": [
     {
-      "finding": "There are relevant job openings available across the market.",
+      "finding": "Identified 76 relevant postings out of 145 unique fetched postings.",
       "confidence": "High",
-      "postings_count": 101,
+      "postings_count": 76,
       "fact_id": "demand_volume"
     },
     {
-      "finding": "Salary disclosures provide a baseline for annual compensation in this role.",
+      "finding": "23 of 76 relevant postings (30.3%) were posted in the last 7 days; 76 (100.0%) in the last 30 days.",
+      "confidence": "High",
+      "postings_count": 76,
+      "fact_id": "demand_recency"
+    },
+    {
+      "finding": "Top active employers include Eurofins GSC IT DC (3), Smiths Detection (2), India’s first online school (2).",
+      "confidence": "High",
+      "postings_count": 76,
+      "fact_id": "demand_employers"
+    },
+    {
+      "finding": "Based on 5 postings disclosing real salaries (6.6% disclosure), median annual pay is INR 1,450,000 (middle 50%: 1,100,000–1,600,000).",
       "confidence": "Low",
-      "postings_count": 6,
+      "postings_count": 5,
       "fact_id": "compensation_band"
     },
     {
-      "finding": "Business Intelligence is among the frequently requested skills by employers.",
-      "confidence": "Medium",
-      "postings_count": 10,
+      "finding": "Analytics is requested in 7 of 76 relevant postings (9.2%).",
+      "confidence": "Low",
+      "postings_count": 7,
       "fact_id": "skill_1"
+    },
+    {
+      "finding": "Reporting is requested in 6 of 76 relevant postings (7.9%).",
+      "confidence": "Low",
+      "postings_count": 6,
+      "fact_id": "skill_2"
+    },
+    {
+      "finding": "SQL is requested in 6 of 76 relevant postings (7.9%).",
+      "confidence": "Low",
+      "postings_count": 6,
+      "fact_id": "skill_3"
     }
   ],
   "recommendations": {
-    "suggested_title": "Talent Market Brief: Data Analyst in Bangalore",
-    "salary_band": "INR 800,000–1,562,500 (median 1,275,000 annual)",
+    "suggested_title": "Data Analyst",
+    "salary_band": "INR 1,100,000–1,600,000 (median 1,450,000 annual)",
     "top_skills": [
-      "Business Intelligence",
-      "Data Analytics",
       "Analytics",
-      "Artificial Intelligence",
-      "SQL"
+      "Reporting",
+      "SQL",
+      "AI",
+      "Data Analytics"
     ]
   },
-  "outlook": "Hard to fill",
-  "outlook_reason": "Very high active demand (101 relevant postings) indicates heavy competition and longer time-to-hire (posting demand only; no candidate supply data).",
+  "outlook": "Competitive",
+  "outlook_reason": "Strong employer activity (76 relevant postings) means pay and job-ad quality matter (posting demand only; no candidate supply data).",
   "run_notes": {
     "questions_asked": [],
-    "postings_fetched": 216,
-    "postings_relevant": 101,
-    "postings_with_any_skill": 63,
+    "postings_fetched": 145,
+    "postings_relevant": 76,
+    "postings_with_any_skill": 50,
+    "skill_batches_total": 2,
+    "skill_batches_failed": 0,
     "broadening_steps": [],
-    "assumptions": [
-      "Primary model daily quota exhausted; used fallback model.",
-      "Primary model daily quota exhausted in fetch; used fallback model."
-    ]
+    "assumptions": []
   },
   "source": "Source: The Adzuna API (https://www.adzuna.com)"
 }

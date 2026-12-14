@@ -1,63 +1,67 @@
 # Talent Market Brief
 
 ## Summary
-Talent market overview for Software Engineer in Austin, TX highlights active hiring demand with strong requirements for AI and foundational programming languages.
+Found 69 relevant postings for Software Engineer in Austin, TX out of 145 fetched Adzuna listings. Pay disclosure is 33.3% (23 postings).
 
 ## Demand & Volume
-- **Relevant postings:** 237
-- **Posted in last 7 days:** 103 (43.5%)
-- **Posted in last 30 days:** 233 (98.3%)
-- **Top hiring employers:** Charles Schwab (17), Oracle (16), Elastic (13), Amazon (12), Deloitte (6)
+- **Relevant postings:** 69
+- **Posted in last 7 days:** 28 (40.6%)
+- **Posted in last 30 days:** 67 (97.1%)
+- **Top hiring employers:** webAI (3), Lumen (3), GoodLeap (3), IBM (2), Jobot (2)
 
 ## Compensation
-- **Pay disclosure rate:** 52 of 237 relevant postings (21.9%)
+- **Pay disclosure rate:** 23 of 69 relevant postings (33.3%)
 - **Currency / Period:** USD (annual)
-- **Median:** USD 169,050
-- **Middle 50% (P25–P75):** USD 133,488 – 181,700
-- **Notes:** Excluded 185 predicted salary estimate(s).
+- **Median:** USD 151,700
+- **Middle 50% (P25–P75):** USD 126,925 – 181,500
+- **Notes:** Excluded 46 predicted salary estimate(s).
 
 ## Top Requested Skills
-_122 of 237 relevant postings mentioned at least one skill (Adzuna provides description snippets only)._
+_69 of 69 relevant postings mentioned at least one skill (Adzuna provides description snippets only)._
 
 | Skill | Postings Mentioning | Share of Relevant |
 |---|---:|---:|
-| AI | 29 | 12.2% |
-| Java | 19 | 8.0% |
-| Python | 17 | 7.2% |
-| NET | 13 | 5.5% |
-| C++ | 9 | 3.8% |
-| Linux | 9 | 3.8% |
-| TypeScript | 9 | 3.8% |
-| Angular | 7 | 2.9% |
-| 4G LTE | 6 | 2.5% |
-| 5G NR | 6 | 2.5% |
-| React | 6 | 2.5% |
-| C | 5 | 2.1% |
+| AI | 15 | 21.7% |
+| Automotive | 4 | 5.8% |
+| Cloud | 4 | 5.8% |
+| Cloud-Native | 4 | 5.8% |
+| Embedded | 4 | 5.8% |
+| FinTech | 4 | 5.8% |
+| AI-powered | 3 | 4.3% |
+| Automation | 3 | 4.3% |
+| Edge | 3 | 4.3% |
+| Edge Computing | 3 | 4.3% |
+| Linux | 3 | 4.3% |
+| Networking | 3 | 4.3% |
 
 ## Evidence-Backed Insights
-- **[High]** *(n=237 postings)* Identified relevant postings highlighting active recruitment volume.
-- **[High]** *(n=52 postings)* Salary disclosures reflect competitive median annual compensation.
-- **[Medium]** *(n=29 postings)* AI emerges as a leading requested skill among relevant job postings.
+- **[High]** *(n=69 postings)* Identified 69 relevant postings out of 145 unique fetched postings.
+- **[High]** *(n=69 postings)* 28 of 69 relevant postings (40.6%) were posted in the last 7 days; 67 (97.1%) in the last 30 days.
+- **[High]** *(n=69 postings)* Top active employers include webAI (3), Lumen (3), GoodLeap (3).
+- **[Medium]** *(n=23 postings)* Based on 23 postings disclosing real salaries (33.3% disclosure), median annual pay is USD 151,700 (middle 50%: 126,925–181,500).
+- **[Medium]** *(n=15 postings)* AI is requested in 15 of 69 relevant postings (21.7%).
+- **[Low]** *(n=4 postings)* Automotive is requested in 4 of 69 relevant postings (5.8%).
+- **[Low]** *(n=4 postings)* Cloud is requested in 4 of 69 relevant postings (5.8%).
 
 ## Recommendations
-- **Suggested job title:** Software Engineer Talent Market Brief - Austin, TX
-- **Recommended salary band:** USD 133,488–181,700 (median 169,050 annual)
-- **Top skills to lead with:** AI, Java, Python, NET, C++
+- **Suggested job title:** Software Engineer
+- **Recommended salary band:** USD 126,925–181,500 (median 151,700 annual)
+- **Top skills to lead with:** AI, Automotive, Cloud, Cloud-Native, Embedded
 
 ## Hiring Outlook
-**Hard to fill** — Very high active demand (237 relevant postings) indicates heavy competition and longer time-to-hire (posting demand only; no candidate supply data).
+**Competitive** — Strong employer activity (69 relevant postings) means pay and job-ad quality matter (posting demand only; no candidate supply data).
 _Note: Outlook reflects job posting demand only; candidate supply data is not included._
 
 ## Run Notes
-- **Postings fetched (deduped):** 282
-- **Relevant postings analysed:** 237
-- **Relevant postings mentioning >=1 skill:** 122
+- **Postings fetched (deduped):** 145
+- **Relevant postings analysed:** 69
+- **Relevant postings mentioning >=1 skill:** 69
 - **Clarifying Q&A:**
-  - Q: What engineering discipline or specialization are you targeting (e.g., Software, Mechanical, Civil, Electrical)? -> A: Software Engineer
-  - Q: Are you looking for a specific city or metro area in Texas (e.g., Austin, Dallas, Houston), or statewide/remote? -> A: Austin, TX
+  - Q: What type of engineer are you looking for (e.g., software, civil, mechanical, etc.)? -> A: Software Engineer
+  - Q: Which city or metro area in Texas are you targeting (e.g., Austin, Dallas, Houston)? -> A: Austin, TX
 - **Assumptions & notes:**
-  - Primary model daily quota exhausted; used fallback model.
-  - Primary model daily quota exhausted in fetch; used fallback model.
+  - Primary model failed for SkillBatch; used fallback model.
+  - Rejected LLM summary containing ungrounded numbers; used deterministic summary.
 
 ---
 Source: The Adzuna API (https://www.adzuna.com)

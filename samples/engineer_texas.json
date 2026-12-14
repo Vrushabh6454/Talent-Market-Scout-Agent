@@ -1,173 +1,200 @@
 {
-  "summary": "Talent market overview for Software Engineer in Austin, TX highlights active hiring demand with strong requirements for AI and foundational programming languages.",
+  "summary": "Found 69 relevant postings for Software Engineer in Austin, TX out of 145 fetched Adzuna listings. Pay disclosure is 33.3% (23 postings).",
   "demand": {
-    "relevant_count": 237,
-    "posted_last_7_days": 103,
-    "posted_last_30_days": 233,
-    "share_last_7_days": 0.4346,
-    "share_last_30_days": 0.9831,
+    "relevant_count": 69,
+    "posted_last_7_days": 28,
+    "posted_last_30_days": 67,
+    "share_last_7_days": 0.4058,
+    "share_last_30_days": 0.971,
     "top_employers": [
       {
-        "name": "Charles Schwab",
-        "count": 17
+        "name": "webAI",
+        "count": 3
       },
       {
-        "name": "Oracle",
-        "count": 16
+        "name": "Lumen",
+        "count": 3
       },
       {
-        "name": "Elastic",
-        "count": 13
+        "name": "GoodLeap",
+        "count": 3
       },
       {
-        "name": "Amazon",
-        "count": 12
+        "name": "IBM",
+        "count": 2
       },
       {
-        "name": "Deloitte",
-        "count": 6
+        "name": "Jobot",
+        "count": 2
       }
     ]
   },
   "compensation": {
-    "disclosed_count": 52,
-    "disclosure_rate": 0.2194,
+    "disclosed_count": 23,
+    "disclosure_rate": 0.3333,
     "currency": "USD",
     "period": "annual",
-    "median": 169050.0,
-    "p25": 133487.5,
-    "p75": 181700.0,
-    "note": "Excluded 185 predicted salary estimate(s)."
+    "median": 151700.0,
+    "p25": 126925.0,
+    "p75": 181500.0,
+    "confidence": "Medium",
+    "note": "Excluded 46 predicted salary estimate(s)."
   },
   "skills": [
     {
       "skill": "AI",
-      "count": 29,
-      "share_of_relevant": 0.1224
+      "count": 15,
+      "share_of_relevant": 0.2174
     },
     {
-      "skill": "Java",
-      "count": 19,
-      "share_of_relevant": 0.0802
+      "skill": "Automotive",
+      "count": 4,
+      "share_of_relevant": 0.058
     },
     {
-      "skill": "Python",
-      "count": 17,
-      "share_of_relevant": 0.0717
+      "skill": "Cloud",
+      "count": 4,
+      "share_of_relevant": 0.058
     },
     {
-      "skill": "NET",
-      "count": 13,
-      "share_of_relevant": 0.0549
+      "skill": "Cloud-Native",
+      "count": 4,
+      "share_of_relevant": 0.058
     },
     {
-      "skill": "C++",
-      "count": 9,
-      "share_of_relevant": 0.038
+      "skill": "Embedded",
+      "count": 4,
+      "share_of_relevant": 0.058
+    },
+    {
+      "skill": "FinTech",
+      "count": 4,
+      "share_of_relevant": 0.058
+    },
+    {
+      "skill": "AI-powered",
+      "count": 3,
+      "share_of_relevant": 0.0435
+    },
+    {
+      "skill": "Automation",
+      "count": 3,
+      "share_of_relevant": 0.0435
+    },
+    {
+      "skill": "Edge",
+      "count": 3,
+      "share_of_relevant": 0.0435
+    },
+    {
+      "skill": "Edge Computing",
+      "count": 3,
+      "share_of_relevant": 0.0435
     },
     {
       "skill": "Linux",
-      "count": 9,
-      "share_of_relevant": 0.038
+      "count": 3,
+      "share_of_relevant": 0.0435
     },
     {
-      "skill": "TypeScript",
-      "count": 9,
-      "share_of_relevant": 0.038
+      "skill": "Networking",
+      "count": 3,
+      "share_of_relevant": 0.0435
     },
     {
-      "skill": "Angular",
-      "count": 7,
-      "share_of_relevant": 0.0295
+      "skill": "SaaS",
+      "count": 3,
+      "share_of_relevant": 0.0435
     },
     {
-      "skill": "4G LTE",
-      "count": 6,
-      "share_of_relevant": 0.0253
+      "skill": "C++",
+      "count": 2,
+      "share_of_relevant": 0.029
     },
     {
-      "skill": "5G NR",
-      "count": 6,
-      "share_of_relevant": 0.0253
-    },
-    {
-      "skill": "React",
-      "count": 6,
-      "share_of_relevant": 0.0253
-    },
-    {
-      "skill": "C",
-      "count": 5,
-      "share_of_relevant": 0.0211
-    },
-    {
-      "skill": "Salesforce",
-      "count": 5,
-      "share_of_relevant": 0.0211
-    },
-    {
-      "skill": "APIs",
-      "count": 4,
-      "share_of_relevant": 0.0169
-    },
-    {
-      "skill": "AWS",
-      "count": 4,
-      "share_of_relevant": 0.0169
+      "skill": "Cloud-Based",
+      "count": 2,
+      "share_of_relevant": 0.029
     }
   ],
-  "skill_coverage_note": "122 of 237 relevant postings mentioned at least one skill (Adzuna provides description snippets only).",
+  "skill_coverage_note": "69 of 69 relevant postings mentioned at least one skill (Adzuna provides description snippets only).",
   "insights": [
     {
-      "finding": "Identified relevant postings highlighting active recruitment volume.",
+      "finding": "Identified 69 relevant postings out of 145 unique fetched postings.",
       "confidence": "High",
-      "postings_count": 237,
+      "postings_count": 69,
       "fact_id": "demand_volume"
     },
     {
-      "finding": "Salary disclosures reflect competitive median annual compensation.",
+      "finding": "28 of 69 relevant postings (40.6%) were posted in the last 7 days; 67 (97.1%) in the last 30 days.",
       "confidence": "High",
-      "postings_count": 52,
+      "postings_count": 69,
+      "fact_id": "demand_recency"
+    },
+    {
+      "finding": "Top active employers include webAI (3), Lumen (3), GoodLeap (3).",
+      "confidence": "High",
+      "postings_count": 69,
+      "fact_id": "demand_employers"
+    },
+    {
+      "finding": "Based on 23 postings disclosing real salaries (33.3% disclosure), median annual pay is USD 151,700 (middle 50%: 126,925–181,500).",
+      "confidence": "Medium",
+      "postings_count": 23,
       "fact_id": "compensation_band"
     },
     {
-      "finding": "AI emerges as a leading requested skill among relevant job postings.",
+      "finding": "AI is requested in 15 of 69 relevant postings (21.7%).",
       "confidence": "Medium",
-      "postings_count": 29,
+      "postings_count": 15,
       "fact_id": "skill_1"
+    },
+    {
+      "finding": "Automotive is requested in 4 of 69 relevant postings (5.8%).",
+      "confidence": "Low",
+      "postings_count": 4,
+      "fact_id": "skill_2"
+    },
+    {
+      "finding": "Cloud is requested in 4 of 69 relevant postings (5.8%).",
+      "confidence": "Low",
+      "postings_count": 4,
+      "fact_id": "skill_3"
     }
   ],
   "recommendations": {
-    "suggested_title": "Software Engineer Talent Market Brief - Austin, TX",
-    "salary_band": "USD 133,488–181,700 (median 169,050 annual)",
+    "suggested_title": "Software Engineer",
+    "salary_band": "USD 126,925–181,500 (median 151,700 annual)",
     "top_skills": [
       "AI",
-      "Java",
-      "Python",
-      "NET",
-      "C++"
+      "Automotive",
+      "Cloud",
+      "Cloud-Native",
+      "Embedded"
     ]
   },
-  "outlook": "Hard to fill",
-  "outlook_reason": "Very high active demand (237 relevant postings) indicates heavy competition and longer time-to-hire (posting demand only; no candidate supply data).",
+  "outlook": "Competitive",
+  "outlook_reason": "Strong employer activity (69 relevant postings) means pay and job-ad quality matter (posting demand only; no candidate supply data).",
   "run_notes": {
     "questions_asked": [
       {
-        "question": "What engineering discipline or specialization are you targeting (e.g., Software, Mechanical, Civil, Electrical)?",
+        "question": "What type of engineer are you looking for (e.g., software, civil, mechanical, etc.)?",
         "answer": "Software Engineer"
       },
       {
-        "question": "Are you looking for a specific city or metro area in Texas (e.g., Austin, Dallas, Houston), or statewide/remote?",
+        "question": "Which city or metro area in Texas are you targeting (e.g., Austin, Dallas, Houston)?",
         "answer": "Austin, TX"
       }
     ],
-    "postings_fetched": 282,
-    "postings_relevant": 237,
-    "postings_with_any_skill": 122,
+    "postings_fetched": 145,
+    "postings_relevant": 69,
+    "postings_with_any_skill": 69,
+    "skill_batches_total": 2,
+    "skill_batches_failed": 0,
     "broadening_steps": [],
     "assumptions": [
-      "Primary model daily quota exhausted; used fallback model.",
-      "Primary model daily quota exhausted in fetch; used fallback model."
+      "Primary model failed for SkillBatch; used fallback model.",
+      "Rejected LLM summary containing ungrounded numbers; used deterministic summary."
     ]
   },
   "source": "Source: The Adzuna API (https://www.adzuna.com)"
